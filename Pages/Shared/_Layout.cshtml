@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - .NET CI/CD</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <span class="brand-badge">.NET</span>
+                <span class="brand-text">CI/CD Demo</span>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" />
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a href="#estado">Estado</a>
+                <a href="#pipeline">Pipeline</a>
+                <a href="#docker">Docker</a>
+                <a href="/health" class="nav-cta">Health JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Aplicación web de prueba .NET 10 &middot; CSS puro responsivo</p>
+            <p class="footer-meta">Contenedor listo para GitHub Actions &amp; GHCR</p>
+        </div>
+    </footer>
+</body>
+</html>

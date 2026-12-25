@@ -1,0 +1,81 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="pill">Despliegue automatizado con GitHub Actions</span>
+        <h1>Aplicación .NET lista para Docker y CI/CD</h1>
+        <p class="hero-subtitle">
+            Página web de prueba construida con ASP.NET Core Razor Pages y CSS puro responsivo,
+            sin frameworks externos, empaquetada en un contenedor Linux multi-etapa.
+        </p>
+        <div class="hero-actions">
+            <a href="/health" class="btn btn-primary">Probar endpoint /health</a>
+            <a href="#docker" class="btn btn-secondary">Cómo ejecutar en Docker</a>
+        </div>
+    </div>
+</section>
+
+<section id="estado" class="section">
+    <div class="section-header">
+        <h2>Información del entorno en ejecución</h2>
+        <p>Datos leídos directamente desde el servidor o contenedor donde corre la aplicación.</p>
+    </div>
+
+    <div class="grid grid-4">
+        <article class="card">
+            <span class="card-label">Hostname / Contenedor</span>
+            <strong class="card-value">@Model.Hostname</strong>
+        </article>
+        <article class="card">
+            <span class="card-label">Framework</span>
+            <strong class="card-value">@Model.Framework</strong>
+        </article>
+        <article class="card">
+            <span class="card-label">Sistema Operativo</span>
+            <strong class="card-value">@Model.OsDescription</strong>
+        </article>
+        <article class="card">
+            <span class="card-label">Entorno</span>
+            <strong class="card-value">@Model.EnvironmentName</strong>
+        </article>
+    </div>
+</section>
+
+<section id="pipeline" class="section">
+    <div class="section-header">
+        <h2>Flujo de CI/CD configurado</h2>
+        <p>Cada push a la rama principal compila, publica y genera el paquete Docker en GHCR.</p>
+    </div>
+
+    <div class="grid grid-3">
+        <article class="card step-card">
+            <div class="step-number">01</div>
+            <h3>Build &amp; Restore</h3>
+            <p>GitHub Actions restaura dependencias y compila el proyecto .NET 10 en modo Release.</p>
+        </article>
+        <article class="card step-card">
+            <div class="step-number">02</div>
+            <h3>Docker Multi-Stage</h3>
+            <p>Se genera una imagen ligera usando <code>aspnet:10.0</code> ejecutándose con usuario sin privilegios.</p>
+        </article>
+        <article class="card step-card">
+            <div class="step-number">03</div>
+            <h3>GitHub Packages</h3>
+            <p>La imagen se publica en <code>ghcr.io</code> lista para descargar y ejecutar en tu máquina.</p>
+        </article>
+    </div>
+</section>
+
+<section id="docker" class="section">
+    <div class="card code-card">
+        <h2>Ejecutar el paquete en tu máquina</h2>
+        <p>Una vez ejecutado el workflow en GitHub Actions, puedes correr el contenedor localmente:</p>
+        <pre><code>docker pull ghcr.io/juliansanchezmaresia/pagina_web_ci_cd:latest
+docker run -d -p 8080:8080 --name pagina-dotnet ghcr.io/juliansanchezmaresia/pagina_web_ci_cd:latest</code></pre>
+        <p class="hint">Luego abre <code>http://localhost:8080</code> en tu navegador.</p>
+    </div>
+</section>
